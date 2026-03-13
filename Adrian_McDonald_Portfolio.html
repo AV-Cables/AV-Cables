@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adrian McDonald</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #0d1117;
+      --surface:  #131920;
+      --border:   #1e2d3d;
+      --ice:      #a8c4d8;
+      --frost:    #6e9ab5;
+      --steel:    #3d6a8a;
+      --text:     #dce8f0;
+      --muted:    #4d6878;
+      --accent:   #5ba3cc;
+      --white:    #f0f6fa;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-inner { max-width: 720px; }
+
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--steel);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--steel);
+    }
+
+    .hero-name {
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--frost);
+      max-width: 480px;
+      line-height: 1.8;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--frost);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--frost);
+      color: var(--text);
+    }
+
+    /* ── SHARED ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+    }
+
+    .s-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--steel);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .s-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .s-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 4rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 0.97rem;
+      color: var(--frost);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .fact {
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .fact-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .fact-value {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { border-top: 1px solid var(--border); }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      cursor: default;
+    }
+
+    .project-item:first-child { border-top: 1px solid var(--border); }
+
+    .project-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-top: 0.2rem;
+    }
+
+    .project-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 540px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .project-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--steel);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+    }
+
+    .project-arrow {
+      font-size: 1rem;
+      color: var(--border);
+      padding-top: 0.2rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .project-item:hover .project-arrow {
+      color: var(--accent);
+      transform: translate(3px, -3px);
+    }
+
+    /* ── SKILLS ── */
+    #skills { border-top: 1px solid var(--border); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .skill-col {
+      padding: 2rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .skill-col:last-child { border-right: none; }
+
+    .skill-col-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .skill-list li {
+      font-size: 0.87rem;
+      color: var(--frost);
+    }
+
+    /* ── CONTACT ── */
+    #contact { border-top: 1px solid var(--border); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-text p {
+      font-size: 0.97rem;
+      color: var(--frost);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-link:first-child { border-top: 1px solid var(--border); }
+
+    .link-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .link-platform {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .link-value {
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .link-arrow {
+      font-size: 0.9rem;
+      color: var(--border);
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .contact-link:hover .link-value { color: var(--accent); }
+    .contact-link:hover .link-arrow { color: var(--accent); transform: translate(3px,-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .footer-copy span { color: var(--steel); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .container { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .skill-col:nth-child(2) { border-right: none; }
+      .skill-col:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .skill-col:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      .project-item { grid-template-columns: 40px 1fr 24px; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">adrian.mcdonald</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-label">Software Engineer &amp; Game Developer</div>
+      <h1 class="hero-name">Adrian<br/><em>McDonald</em></h1>
+      <p class="hero-desc">I write code, make games and strive to learn. I am eager to work on new projects; get in touch if you are interested.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="s-label reveal">About</div>
+      <h2 class="s-title reveal">Who I am</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>My name is Adrian McDonald a South African Software Engineer and Game Developer graduating from Full Sail University. I am eager to learn and try to challenge myself in every project.</p>
+          <p>I work heavily with UI development and Systems design. I focus my efforts on ensuring that any architecture I build is clean, well documented, and efficient.</p>
+          <p>I have worked in many teams before and work well with others. I understand what makes a successful team and push myself and those alongside me through a drive for improvement</p>
+        </div>
+        <div class="about-facts reveal">
+          <div class="fact">
+            <div class="fact-label">Roles</div>
+            <div class="fact-value">Software Engineer / Game Developer</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Systems Focus</div>
+            <div class="fact-value">Systems, User Interface, User Experience</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Personality</div>
+            <div class="fact-value">Team driven, Adaptable, Eager</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Position</div>
+            <div class="fact-value">Working Freelance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="s-label reveal">Work</div>
+      <h2 class="s-title reveal">Projects</h2>
+
+      <div class="project-item reveal">
+        <span class="project-num">01</span>
+        <div>
+          <div class="project-type">Game Jam</div>
+          <div class="project-title">Beacon</div>
+          <p class="project-desc">This game was made in 24 hours and I was placed in charge of the level design. This game had an emphasis on the lighting system that would reveal sections of the level to the player as they platformed. This project won second place overall.</p>
+          <div class="project-tags">
+            <span class="project-tag">Unity</span>
+            <span class="project-tag">C#</span>
+            <span class="project-tag">Game Design</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+
+      <div class="project-item reveal">
+        <span class="project-num">02</span>
+        <div>
+          <div class="project-type">Short Project</div>
+          <div class="project-title">Dungeon Delvers</div>
+          <p class="project-desc">I worked on a portfolio game called Dungeon Delvers, which was made with the Unity engine. I was working primarily on the UI systems and map design for that game. It featured a tutorial with popups, equip-able items and an inventory system.</p>
+          <div class="project-tags">
+            <span class="project-tag">Unity</span>
+            <span class="project-tag">C#</span>
+            <span class="project-tag">UI Design</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+
+      <div class="project-item reveal">
+        <span class="project-num">03</span>
+        <div>
+          <div class="project-type">Long Project</div>
+          <div class="project-title">Project Daylight</div>
+          <p class="project-desc">Project Daylight is a multiplayer top down shooter horror game. I am in charge of designing systems that handle network connections, player interactions and procedural map generation</p>
+          <div class="project-tags">
+            <span class="project-tag">Systems Design</span>
+            <span class="project-tag">Networking</span>
+            <span class="project-tag">AI Design</span>
+          </div>
+        </div>
+        <span class="project-arrow">↗</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="s-label reveal">Capabilities</div>
+      <h2 class="s-title reveal">Skills</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-col">
+          <div class="skill-col-title">Languages</div>
+          <ul class="skill-list">
+            <li>C / C++</li><li>C#</li><li>Python</li>
+            <li>Java</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title">Game Engines</div>
+          <ul class="skill-list">
+            <li>Unity Engine</li><li>Unreal Engine</li>
+            <li>Godot</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title">Software</div>
+          <ul class="skill-list">
+            <li>REST &amp; GraphQL APIs</li><li>SQL &amp; NoSQL</li>
+            <li>Wireshark</li><li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title">Work Style</div>
+          <ul class="skill-list">
+            <li>Data Structures</li><li>Algorithms</li>
+            <li>OOP &amp; Patterns</li><li>Agile / Scrum</li><li>Performance Opt.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="s-label reveal">Contact</div>
+      <h2 class="s-title reveal">Reach Out</h2>
+      <div class="contact-layout">
+        <div class="contact-text reveal">
+          <p>Have a project to work on, or a position to fill, I would be thrilled to hear from you.</p>
+          <p>I'm currently open to new opportunities — freelance, contract, or full-time.</p>
+          <a href="mailto:ajmcdo618@gmail.com" class="btn btn-primary" style="margin-top:1rem;">Send an Email</a>
+        </div>
+        <div class="reveal">
+          <a href="mailto:ajmcdo618@gmail.com" class="contact-link">
+            <div class="link-left">
+              <span class="link-platform">Email</span>
+              <span class="link-value">ajmcdo618@gmail.com</span>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+          <a href="https://github.com/AV-Cables" target="_blank" class="contact-link">
+            <div class="link-left">
+              <span class="link-platform">GitHub</span>
+              <span class="link-value">github.com/AV-Cables</span>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/adrian-mcdonald-93b7492a8/" target="_blank" class="contact-link">
+            <div class="link-left">
+              <span class="link-platform">LinkedIn</span>
+              <span class="link-value">www.linkedin.com/in/adrian-mcdonald-93b7492a8/</span>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2026 <span>Adrian McDonald</span></span>
+    <span class="footer-copy">Burn Bright.</span>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
